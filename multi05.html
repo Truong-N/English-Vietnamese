@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 5</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi04.html" id="prev">&lt; Prev</a>
+      <a href="./multi06.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 5</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["Which statement about the Canadian Charter of Rights and Freedoms is true?", "The Charter is still awaiting final passage in the courts.", "It lists the basic rights and freedoms to which all Canadians are entitled.~", "It protects the right to equality of residents of Canada as long as they are citizens.", "It was made to protect all adults over the age of 18."], ["Provincial and territorial human rights codes promote:", "Freedom from poverty by reducing taxes", "Unequal treatment with respect to services and facilities", "The right to vote", "Equal treatment with respect to age, gender, and ethnicity~"], ["Which of the following is an example of treating a client with respect and dignity?", "Assuming that the client needs your help before they ask", "Forgetting to insert the hearing aids for the client", "Ordering the client's food at mealtime", "Being careful with the client's personal possessions~"], ["Which of the following is required to help a client give informed consent?", "Asking the client politely to hurry up and make a decision", "Ignoring details about the potential risks and side effects of the treatment", "Reassurance that the proposed treatment is the only option", "Information about the likely consequences of not having the treatment~"], ["Who decides the kind of recreation activities a long-term care client will do?", "The client's family", "The client's physician or nurse ", "The facility", "The client~"], ["If a client complains to you about the home care agency's policy, you should:", "Inform your supervisor about the complaint~", "Advise the client to speak to your supervisor", "Ignore the client's complaint", "Try to distract the client"], ["Which of the following statements about negligence is true?", "It is an intentional tort.", "The client acted in a reasonable manner.", "Harm was caused to a client or a client's property.~", "A prison term may result."], ["The intentional attempt or threat to touch a person's body without consent is:", "Assault~", "Battery", "Defamation", "False imprisonment"], ["The illegal restraint of a person's movement is:", "Assault", "Battery", "Defamation", "False imprisonment~"], ["Mr. Mohammed's photograph is made public on the Internet without his consent. This is", "Battery", "Unintentional tort", "Invasion of privacy~", "Libel"], ["Informed consent is obtained by the:", "Client's family", "Registered staff~", "Client's substitute decision maker ", "Support worker"], ["The basic rules about wages, work hours, and vacation days are covered in:", "Labour relations legislation ", "Workers' compensation legislation", "Employment standards legislation~", "Regulated health professions legislation"] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

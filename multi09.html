@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Chapter 9</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi8.html" id="prev">&lt; Prev</a>
+      <a href="./multi10.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 9</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["During an exchange of information, a message is sent:", "From a sender to a receiver~", "From a receiver to a sender", "From a sender to a sender", "Without feedback"], ["Which is true?", "Verbal communication does not involve the spoken word.", "Verbal communication is the truest reflection of a person's feelings.", "Messages can be sent by facial expressions, gestures, posture, body movements, appearance, and eye contact.~", "All people like to be touched."], ["To communicate with your client, Mr. Lam, you should:", "Use medical words and phrases", "Listen to his concerns and report them to the supervisor, who can answer his questions~", "Give your opinion when he is sharing fears and concerns", "Ask closed questions when you need specific information"], ["When talking with Mr. Long, which of the following might indicate that you are listening?", "You continue making the bed with your back to him.", "You make direct eye contact with him.~", "You cross your arms and look away.", "You roll your eyes at what he has said."], ["You and Ms. Jones are talking about her surgery. Which of the following is a closed question?", "\"Do you feel better now?\"~", "\"Tell me what your plans are for home.\"", "\"What will you do when you fully recover?\"", "\"How long will you be off work?\""], ["Your client tells you she is not happy that she has to use a walker. Which of the following responses shows empathy?", "You tell her about the time you had to use crutches.", "You suggest methods that might help her use her walker more efficiently.", "You quickly try to change the subject to something happier.", "You listen to her and acknowledge her feelings.~"], ["Focusing is a useful communication tool when:", "A person is rambling~", "You want to make sure you understand the message", "You want the person to share thoughts and feelings", "You need information"], ["Which statement will promote communication?", "\"Don't worry.\"", "\"Everything will be just fine.\"", "\"This is a good facility.\"", "\"I see you are upset. Do you want to talk about this?\"~"], ["Which is a barrier to communication?", "Interrupting", "Repeating what the person says", "Giving advice", "Interruptin and giving advice~"], ["A client is angry. Which of the following statements is true?", "The person probably has a disease that affects thinking and behaviour.", "Drug or alcohol abuse is likely.", "You should tell the person to calm down and that everything will be fine.", "Listening and using silence are important.~"], ["In regard to assertive communication, which of the following is true?", "You appear upset, cold, or angry.", "You appear confident, calm, and composed.~", "You are usually not respectful.", "You appear hesitant, apologetic, and timid."] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

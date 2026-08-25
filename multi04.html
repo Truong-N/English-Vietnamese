@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 4</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi03.html" id="prev">&lt; Prev</a>
+      <a href="./multi05.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 4</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["Providing a safe environment is an example of:", "Autonomy", "Justice", "Beneficence ", "Nonmaleficence~"], ["Showing respect and protecting a client's dignity is an example of:", "Autonomy", "Justice ", "Beneficence~", "Nonmaleficence"], ["Treating all clients with equal care and attention, regardless of their condition or temperament, is an example of:", "Autonomy", "Justice~", "Beneficence", "Nonmaleficence"], ["Respecting personal preferences is an example of:", "Autonomy~", "Justice", "Beneficence", "Nonmaleficence"], ["Which question is least helpful when deciding on an ethical solution to a problem?", "Does the solution respect the client's wishes and stated preferences?", "Does the solution treat the client justly and fairly?", "Does the solution provide a short-term benefit or a long-term benefit to the client? ", "Does the solution benefit you?~"], ["Mr. Will, a client in a long-term care facility, refuses to be lifted into his chair for meals because he says being moved makes him too uncomfortable. As a result, he is developing pressure sores on his buttocks. You know that it is important to change positions frequently. Your supervisor has advised that he be forced out of bed, but you wish to respect his wishes. Which of the following should be done first to deal with this ethical dilemma?", "Leave Mr. Will in his bed for meals.", "Tell Mr. Will that he has to be moved but do it quickly so his pain is minimized. ", "Discuss your concerns with the other team members, Mr. Will, and his family to see if a compromise can be reached.~", "Ask for a different client to take care of."] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

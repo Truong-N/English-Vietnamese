@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Chapter 10</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+         
+      }
+      a {
+      
+  text-decoration: none;
+}
+#prev, #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi09.html" id="prev">&lt; Prev</a>
+      <a href="./multi11.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 10</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+      
+   </form>
+   <script>
+      arr = [ ["The membership of a health care team is determined by:", "The client's needs~", "The nurse's needs", "The physician's needs", "The needs of the client's family"], ["Which of the following is a benefit of the team approach to health care?", "Opportunities for confidentiality", "Opportunities for delegation", "Opportunities for collaboration~", "Opportunities for assignment of tasks"], ["The following statements are about health care teams and facilities. Which is true?", "Teams are often interdisciplinary.~", "Family conferences do not include the client.", "Team members usually work in different locations.", "Team members have few opportunities to meet."], ["In a community setting, who usually assesses, monitors, and evaluates a client's needs and coordinates the services of the health care team?", "The family physician", "The case manager~", "The occupational therapist", "The social worker"], ["Delegation means:", "Giving someone responsibility for providing care", "Authorizing an unregulated care provider to perform a task~", "Transferring responsibility to another worker", "Giving the support worker the power to enforce an act"], ["Which factor affects delegation decisions made by a nurse?", "Is the client's condition stable?", "Does legislation restrict who can perform this task?", "What tasks are included in the support worker's job description?", "All of the above.~"], ["If a nurse delegates a task to you, which of the following is true?", "The nurse is completely responsible for your actions; you are not responsible.", "The nurse has overall responsibility for your actions; you are also responsible.~", "You are completely responsible for your actions; the nurse is not responsible.", "Neither you nor the nurse is responsible."], ["A procedure can be delegated to you:", "By any regulated health care provider", "By a physician", "By the client", "By a nurse only~"], ["A nurse delegates a task to you that you are not comfortable doing. Which of the following is a true statement?", "You must perform the task.", "You can refuse to perform the task.~", "You cannot ask for further training on how to perform the task.", "You cannot ask the nurse to stay while you perform the task."], ["You are assisting Mr. Chiang with personal care in his home. Mrs. Chiang asks you to change her husband's dressing. Nurses have delegated dressing changes to you for other clients. What should you do?", "Tell Mrs. Chiang that you are not allowed to perform the procedure without the authorization of your supervisor. Call your supervisor.~", "Tell Mrs. Chiang that you can change the dressing if her husband (your client) asks you to do it.", "Tell Mrs. Chiang that you can change the dressing if she stays in the room during the procedure.", "Tell Mrs. Chiang she has to obtain permission from your supervisor."] 
+      ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show () {
+         if (arr.length > 0){
+            ind = Math.floor(Math.random() * arr.length)
+         
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+         console.log(answer)
+         // 1. Create an array with your numbers
+         const numbers = [1, 2, 3, 4];
+
+         // 2. Shuffle the array randomly
+         for (let i = numbers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+         }
+         option1.innerHTML = arr[ind][numbers[0]]
+         option2.innerHTML = arr[ind][numbers[1]]
+         option3.innerHTML = arr[ind][numbers[2]]
+         option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+         radioButtons.forEach(radio => {
+            radio.addEventListener('change', (event) => {
+               setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+            });
+         });
+         
+      // }
+   </script>
+</body>
+
+</html>

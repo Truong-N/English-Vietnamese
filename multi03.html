@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 3</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi02.html" id="prev">&lt; Prev</a>
+      <a href="./multi04.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 3</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["A current trend in the Canadian health care system is to:", "Increase public spending on hospitals", "Decrease spending on community-based services", "Focus on providing more community-based services~", "Promote facility-based services over home care"], ["Home care is an example of:", "A community-based service~", "A facility-based service", "A community day program", "End-of-life care"], ["Which work setting provides acute care?", "Home care ", "Long-term care facilities", "Assisted-living facilities", "Hospitals~"], ["Which work setting may provide subacute care?", "Retirement homes", "Long-term care facilities~", "Group homes", "Hospices "], ["What type of service aims to provide a temporary break to family caregivers?", "Acute care services", "Palliative care", "Respite services~", "Outpatient services"], ["Which of the following is an example of a live-in facility?", "Hospital", "Methadone clinic", "Private residence", "Assisted-living facility~"], ["Residents in retirement facilities generally include:", "People with mental impairment", "Young adults with physical or other disabilities", "Frail older persons with multiple health problems", "Older persons with limited care needs~"], ["Residents in long-term care facilities generally require:", "24-hour nursing care and support services~", "Supervision and limited support services", "Acute care", "Housekeeping services, but not meal services"], ["In which setting is maintaining a homelike atmosphere especially important?", "Hospital", "Doctor's office", "Community day program ", "Long-term care facility~"] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

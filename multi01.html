@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 1</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi01.html" id="prev">&lt; Prev</a>
+      <a href="./multi02.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 1</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [["Activities of daily living (ADLs) are:", "Social and recreational activities", "Activities that support workers perform to prevent injuries", "Physical exercises that people perform daily to keep themselves fit", "Self-care activities that people perform daily to remain independent and to function in society~"], ["Which of the following is a way in which support workers assist nurses or other health care team members?", "Assess the client's needs", "Order range-of-motion exercises", "Witness legal signatures on permission forms", "Report changes in the client s behaviour or health~"], ["Resident is a term used to describe a person who is receiving care at:", "Home ", "A long-term care facility~", "An outpatient clinic", "A hospital"], ["The main focus of the health care team is to:", "See as many clients as possible", "Provide quality care for the client~", "Complete assigned tasks as quickly as possible", "Find a cure for the client's illness or condition"], ["Support workers are:", "Unregulated care providers~", "Licensed health care workers", "Members of a professional college", "Members of a regulatory body"], ["Scope of practice means:", "The tasks that are assigned by your supervisor", "The tasks that a client asks you to perform", "The effort you put into performing a task or procedure", "The limits of your role to prevent client harm~"], ["Professionalism is:", "A term used to describe workplace settings", "An approach to work that demonstrates respect for others, commitment, competence, and appropriate behaviour~", "A commitment made by regulated professionals", "Another term for confidentiality"], ["Which of the following is true?", "You can use a client s phone to make personal calls.", "Friends can visit you at work.", "You must follow your employer's dress code policies.~", "Sharing your personal problems with a client shows compassion."], ["In a long-term care facility, the client's information should be shared among:", "Health care team members involved in the client's care~", "Health care team members and friends who visit the client", "Family and friends of the client", "All staff members at the facility"], ["Critical thinking means:", "Keeping one's feelings to oneself", "Approaching your work with enthusiasm", "Being critical when thinking or speaking of others", "The ability to think clearly and logically, using reflection and reason~"], ["The acronym DIPPS stands for:", "Disability, independence, preferences, policies, privacy, sympathy", "Dignity, independence, individualized care, preferences, privacy, safety~", "Discretion, individuality, pity, privacy, support", "Disability, individuality, pity, privacy, scope of practice"], ["Which statement is false? When solving problems, you should:", "Consider your scope of practice", "Consider the principles of client-centred care", "Discuss the problem with the client", "Not involve the client to prevent causing more problems~"]]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 8</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi07.html" id="prev">&lt; Prev</a>
+      <a href="./multi09.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 8</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["Stress is:", "The way you cope with and adjust to everyday living", "The emotional, behavioural, or physical response to an event or situation~", "A mental or emotional disorder", "A thought or an idea"], ["A stressor is:", "An event or situation that causes stress~", "A coping strategy", "A defence mechanism", "A reaction to stress"], ["Which of the following influences a person's reaction to a stressor?", "Past experiences with the same stressor", "The person's gender", "The person's temperament or personality", "All of the above~"], ["Which of the following can be a physical sign of stress?", "Fatigue", "Depression", "Irritability", "All of the above~"], ["A defence mechanism is used to:", "Blame others", "Avoid facing reality~", "Solve problems", "Make excuses for behaviour"], ["Which of the following is a sign of burnout?", "Increased patience with clients and co-workers", "Improved appetite", "Increased use of sarcasm~", "Getting enough sleep at night"], ["Goals should be SMART. What does SMART stand for?", "Simple, monthly, allowable, reasonable, timely", "Specific, measurable, achievable, realistic, timely~", "Simple, measurable, achievable, reasonable, topical", "Specific, monthly, allowable, realistic, topical"], ["When trying to stay organized and save time, it is best to:", "Save the important tasks until last", "Not set yourself a time limit for each task", "Develop a routine that works for you and the client~", "Remain inflexible"], ["The first step in the problem-solving process is to:", "Call for help", "Learn to say no assertively", "Identify the problem~", "Think of as many solutions as you can"], ["What is an important part of resolving conflict?", "Communication and good work ethics~", "Focusing on the person, not the problem", "Avoiding the person with whom you have a conflict", "Confronting the person with your supervisor for support"] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

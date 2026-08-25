@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 2</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi01.html" id="prev">&lt; Prev</a>
+      <a href="./multi03.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 2</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["Canada's health care system is:", "Strictly a federal responsibility", "Delivered by government employees", "Funded by private insurance companies", "Publicly funded through provincial or territorial and federal taxes~"], ["Provincial and territorial governments are responsible for:", "Paying the full amount of all medical procedures", "Planning, financing, and delivering their own health care insurance plans~", "Delivering health care services to Indigenous peoples and military personnel", "Delivering health care services to inmates of federal penitentiaries and to the RCMP"], ["Which law ensures that every citizen has access to health care?", "The Medical Care Act", "The Canada Health Act~", "The Long-Term Care Facilities Act", "The Hospital Insurance and Diagnostic Services Act"], ["Canadians who travel to other parts of the country still maintain their provincial or territorial health care coverage. Which principle of medicare does this exemplify?", "Portability~", "Universality", "Comprehensiveness", "Public administration"], ["The most pressing cause of health care reform has been:", "The Great Depression", "Lack of accessibility", "Lack of available technology", "Rising costs of providing technology, drugs, and services~"], ["A recent trend in health care is to focus on:", "Cutting back on home care services", "Opening more hospitals in rural areas", "Cutting back on public health policies", "Public policy that promotes health and prevents disease~"], ["Immunization programs are an example of a:", "Medicare system", "Disease prevention program~", "Home care service", "Facility-based treatment"], ["One major focus of home care is to:", "Diagnose and treat disease", "Enable clients to remain in their own homes~", "Provide accommodation for people with disabilities", "Provide accommodation for acutely ill people who do not want to go into the hospital"], ["Home care services provided by support workers might include:", "Vacuuming and dusting~", "Respiratory therapy", "Assisting the client with physiotherapy", "Assisting the client with banking "], ["Which statement about Canadian home care programs is correct?", "All home care is free to Canadians.", "Provincial government funding is shifting to home care.~", "Hospital care is a cheaper and better alternative for most people. ", "All provinces and territories govern their programs in a similar manner."], ["In Canada's provinces and territories, support services are governed by:", "Regional health boards", "The federal government", "Private or not-for-profit agencies", "The provincial or territorial government~"] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>

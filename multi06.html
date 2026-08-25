@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>chapter 6</title>
+   <style>
+      .container {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         /* Vertically aligns buttons if they are different heights */
+         width: 100%;
+
+      }
+
+      a {
+
+         text-decoration: none;
+      }
+
+      #prev,
+      #next {
+         border: 1px solid black;
+         border-radius: 5px;
+         background: lightgreen;
+         width: 5%;
+         text-align: center;
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <a href="./multi05.html" id="prev">&lt; Prev</a>
+      <a href="./multi07.html" id="next">Next ></a>
+   </div>
+   <h3>Chapter 6</h3>
+   <p>Multiple choices</p>
+   <form action="/submit-form-endpoint" method="POST">
+      <fieldset>
+         <legend id="question">Multiple choice question:</legend>
+
+         <div>
+            <input type="radio" id="radio1" name="plan" value="basic">
+            <label for="radio1" id="option1">A.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio2" name="plan" value="pro">
+            <label for="radio2" id="option2">B.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio3" name="plan" value="premium">
+            <label for="radio3" id="option3">C.</label>
+         </div>
+
+         <div>
+            <input type="radio" id="radio4" name="plan" value="premium1">
+            <label for="radio4" id="option4">D.</label>
+         </div>
+
+      </fieldset>
+      <p id="output"></p>
+      <p id="answer"></p>
+
+   </form>
+   <script>
+      const arr = [ ["In the 1800s, good health was considered to be:", "Well-being in all dimensions of life", "Optimal wellness", "The absence of disease~", "Physical, emotional, and social well-being"], ["A holistic approach to health is one that:", "Takes a realistic view of a person's health problems", "Takes into account the whole person~", "Focuses on the person's illness or disability", "Focuses on the person's physical health"], ["Which of the following is one of the five dimensions of health?", "Recreational health", "Income and social status", "Emotional health~", "Education and literacy"], ["Which of the following is one of the key determinants of health?", "Cognitive health", "Biology and genetic endowment~", "Fear and anxiety", "Change in sexual functioning"], ["Which factor best contributes to good physical health?", "A high-fat diet", "Smoking outside", "The regular use of seat belts~", "Avoiding all animal protein"], ["People with strong emotional health:", "Exhibit self-control~", "Read the paper and are curious about life", "Can become angry easily when provoked", "Practise good eating habits"], ["A social support system is:", "A group of people who volunteer in the community", "A system of social welfare", "An informal network of people who help each other or others~", "Another term for a health care team"], ["An acute illness:", "Appears suddenly and lasts for a short time~", "Is a slow, progressive illness", "Results in disability", "Is another term for influenza"], ["Which of the following is true of persistent illness?", "People usually recover.", "The symptoms often appear quickly.", "Most of us have a persistent illness.", "It is a slow, progressive illness.~"], ["Which of the following is a true statement?", "People respond to illness and disability in much the same way.", "People's responses to illness and disability vary.~", "Almost all people with illnesses or disabilities are depressed.", "Most people with illnesses or disabilities are in denial."], ["The term discrimination means:", "Denial", "An artificial opening between the colon and the abdominal wall", "The unfair treatment of people on the basic of their physical characteristics, health history, or group membership~", "A refusal to admit the truth"] ]
+      const question = document.getElementById("question")
+      const option1 = document.getElementById("option1")
+      const option2 = document.getElementById("option2")
+      const option3 = document.getElementById("option3")
+      const option4 = document.getElementById("option4")
+      const radioButtons = document.querySelectorAll('input[name="plan"]');
+      const outputText = document.getElementById('output');
+      const answerP = document.getElementById('answer');
+      let answer = ''
+      let ind = 0
+      function show() {
+         if (arr.length > 0) {
+            ind = Math.floor(Math.random() * arr.length)
+
+            question.innerHTML = arr[ind][0]
+            // the correct answer endsWith("~")
+            // find the answer
+            // remove '~'
+            for (let a = 1; a < 5; a++) {
+               if (arr[ind][a].endsWith("~")) {
+                  arr[ind][a] = arr[ind][a].replace(/~$/, "");
+                  answer = arr[ind][a]
+               }
+            }
+            console.log(answer)
+            // 1. Create an array with your numbers
+            const numbers = [1, 2, 3, 4];
+
+            // 2. Shuffle the array randomly
+            for (let i = numbers.length - 1; i > 0; i--) {
+               const j = Math.floor(Math.random() * (i + 1));
+               [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; // Swap elements
+            }
+            option1.innerHTML = arr[ind][numbers[0]]
+            option2.innerHTML = arr[ind][numbers[1]]
+            option3.innerHTML = arr[ind][numbers[2]]
+            option4.innerHTML = arr[ind][numbers[3]]
+
+         } else {
+            alert("You've gone through all answers in this chapter.")
+         }
+      }
+      show()
+      radioButtons.forEach(radio => {
+         radio.addEventListener('change', (event) => {
+            setTimeout(() => {
+               // 3. Update the text with the value of the clicked button
+               const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+               if (answer === sel) {
+                  console.log("Correct")
+                  arr.splice(ind, 1)
+                  alert("Correct choice")
+                  radio.checked = false
+                  show()
+               } else {
+                  console.log("wrong choice")
+                  alert("Incorrect choice")
+               }
+            }, 0);
+         });
+      });
+
+      // }
+   </script>
+</body>
+
+</html>
