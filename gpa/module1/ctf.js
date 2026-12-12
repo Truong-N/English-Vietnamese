@@ -40,6 +40,8 @@ B. False
 Answer: True
 
 8. The quote by ethicist Stephen Post is "I think, therefore I am."
+A. True
+B. False
 Answer: False - The quote is "I feel and relate, therefore I am."
 
 9. As care providers, we may sometimes override the feelings or wishes of a person with dementia.
@@ -48,6 +50,8 @@ B. False
 Answer: True
 
 10. Tom Kitwood coined the term "person-centred care."
+A. True
+B. False
 Answer: True
 
 11. Tom Kitwood was a clinician and researcher from Canada.
@@ -111,6 +115,8 @@ B. False
 Answer: True
 
 23. Bell and Troxel developed "The Dementia Bill of Rights."
+A. True
+B. False
 Answer: True
 
 24. The Canadian Charter of Rights for People with Dementia was launched in 2008.
