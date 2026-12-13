@@ -4,13 +4,7 @@ const arr = str.split(/\n\s*\n/)
 for (let i = 0; i < arr.length; i++) {
    // remove question number e.g. replace '1. '' with ''
    arr[i] = arr[i].replace(/^\d+\.\s*/gm, '')
-   // remove 'A.' or 'B.' before True or False in data
-   arr[i] = arr[i].replace(/^[A-B]\.\s*/gm, '')
-   // in each 1d element of array has 3 lines 
-   // 1st line is the question
-   // 2nd line is True
-   // 3rd line is False
-   // split 1d element into 2d array
+   
    arr[i] = arr[i].split(/[\r\n]/)
 }
 console.log(arr)
@@ -20,6 +14,9 @@ const option2 = document.getElementById("option2")
 const radioButtons = document.querySelectorAll('input[name="plan"]');
 const outputText = document.getElementById('output');
 const answerP = document.getElementById('answer');
+const arrLen = document.getElementById('arr-len')
+
+arrLen.innerHTML = `Remain: ${arr.length}`
 let answer = ''
 let ind = 0 // index
 function show() {
@@ -41,46 +38,33 @@ function show() {
       //    }
       // }
 
-      answer = arr[ind][3]
-      option1.innerHTML = arr[ind][1]
-      option2.innerHTML = arr[ind][2]
+      answer = arr[ind][1]
+      
    } else {
       window.location.href = nextFile
    }
 }
 show()
+let selectedRadio = null;
 radioButtons.forEach(radio => {
    radio.addEventListener('change', (event) => {
-      // setTimeout(() => {
-      //    // 3. Update the text with the value of the clicked button
-      //    const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
-      //    if (answer === sel) {
-      //       outputText.innerHTML = "<h3>Correct</h3>"
-      //       setTimeout(() => {
-      //          outputText.innerHTML = ' '
-      //          radio.checked = false;
-      //          arr.splice(ind, 1)
-      //          show()
-      //       }, 2000)
-      //    } else {
-      //       outputText.innerHTML = "<h3> Incorrect</h3>"
-      //    }
-      // }, 0);
-
+      const sel = document.querySelector(`label[for="${event.target.id}"]`).textContent;
+      const arrSel = sel.split(" ")
+      const answerArr = answer.split(" ")
+      
+      radio.parentElement.style.backgroundColor = arrSel[1] === answerArr[1] ? 'lightgreen' : 'red'
       outputText.innerHTML = `<h3>${answer}</h3>`
-setTimeout(() => {
-                                 radio.checked = false;
-                    
-                  }, 2000)
-
+      selectedRadio = radio;
    });
 });
 const nextQuestion = document.querySelector(".next-question");
 nextQuestion.addEventListener("click", (event) => {
       outputText.innerHTML = ' '
-      
+      selectedRadio.checked = false
+      selectedRadio.parentElement.style.backgroundColor = 'white'
       arr.splice(ind, 1)
+      arrLen.innerHTML = `Remain: ${arr.length}`
+
       show()
    }
 )
-// }
