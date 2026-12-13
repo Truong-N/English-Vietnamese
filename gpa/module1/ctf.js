@@ -1,9 +1,9 @@
 
 document.title = `GPA Module ${chapterNum}`
-document.getElementById("prev").href = 'ctf.html'
+document.getElementById("prev").href = '../../palliative/chapter7/ctf.html'
 const nextFile = '../module2/ctf.html'
 document.getElementById("next").href = nextFile
-document.getElementById("chapter").textContent = `Module ${chapterNum} `
+document.getElementById("chapter").textContent = `GPA Module ${chapterNum} `
 const str = `1. Dementia is a specific disease.
 Answer: False - Dementia is a term for a set of symptoms caused by many different disease processes, not a specific disease.
 
