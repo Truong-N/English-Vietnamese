@@ -52,7 +52,7 @@ radioButtons.forEach(radio => {
       const arrSel = sel.split(" ")
       const answerArr = answer.split(" ")
       
-      radio.parentElement.style.backgroundColor = arrSel[1] === answerArr[1] ? 'lightgreen' : 'red'
+      radio.parentElement.style.backgroundColor = arrSel[1].toLowerCase() === answerArr[1].toLowerCase() ? 'lightgreen' : 'red'
       outputText.innerHTML = `<h3>${answer}</h3>`
       selectedRadio = radio;
    });
